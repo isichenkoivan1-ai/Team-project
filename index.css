@@ -6,21 +6,36 @@
 body{
     font-family: Arial, sans-serif;
     background-color: #00abfa;
-    grid-template-rows: 0.2fr 3fr 0.5fr;
+    grid-template-rows: 100px 3fr 0.5fr;
     display: grid;
 }
 header{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
     padding: 10px;
     background-color: #fa7000;
 }
 div[section="welcome"]{
     font-size: 20px;
     padding: 20px;
+    text-align: center;
 }
 #logo{
     font-size: 30px;
     font-weight: bold;
+    span{
+        color: #00abfa;
+    }
+}
+div[section="content"]{
+    padding: 20px;
+    font-size: 18px;
+}
+footer{
+    background-color: #fa7000;
+    text-align: center;
+    padding: 10px;
+    color: white;
 }
