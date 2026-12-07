@@ -1,141 +1,62 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Dota 2 — Управление и механики</title>
-    <style>
-        body {
-            background-color: #ffffff;
-            color: #222222;
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            line-height: 1.5;
-        }
-        .container {
-            max-width: 700px;
-            margin: 0 auto;
-        }
-        h1 {
-            font-size: 22px;
-            border-bottom: 1px solid #cccccc;
-            padding-bottom: 10px;
-        }
-        .nav {
-            margin: 15px 0;
-        }
-        button {
-            background-color: #f0f0f0;
-            border: 1px solid #999999;
-            padding: 6px 12px;
-            cursor: pointer;
-            margin-right: 5px;
-            margin-bottom: 5px;
-            font-size: 14px;
-        }
-        button:hover {
-            background-color: #e0e0e0;
-        }
-        button.active {
-            background-color: #333333;
-            color: #ffffff;
-            border-color: #333333;
-        }
-        .box {
-            border: 1px solid #cccccc;
-            padding: 15px;
-            margin-top: 10px;
-        }
-        h2 {
-            font-size: 18px;
-            margin-top: 0;
-        }
-        b {
-            background-color: #eeeeee;
-            padding: 2px 5px;
-            border: 1px solid #cccccc;
-            font-family: monospace;
-        }
-    </style>
+    <meta charset="utf-8">
+    <title>Dota 2 гайд</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="container">
-    <h1>Основы управления и механики Dota 2</h1>
+<div class="main">
+    <h2>Управление и механики Dota 2</h2>
 
-    <div class="nav">
-        <button class="active" onclick="openPage(1, this)">Передвижение</button>
-        <button onclick="openPage(2, this)">Способности</button>
-        <button onclick="openPage(3, this)">Лавка и курьер</button>
-        <button onclick="openPage(4, this)">Карта</button>
+    <div class="menu">
+        <a href="#p1">Передвижение</a>
+        <a href="#p2">Способности</a>
+        <a href="#p3">Лавка и курьер</a>
+        <a href="#p4">Карта</a>
     </div>
 
-    <div id="content" class="box">
-        <h2>Передвижение и атака</h2>
+    <div id="p1" class="text">
+        <h3>Передвижение и атака</h3>
         <ul>
-            <li><b>ПКМ</b> — идти в точку или атаковать врага.</li>
-            <li><b>S</b> — остановить героя и отменить удар или заклинание.</li>
-            <li><b>A + ЛКМ</b> — атака по области или добивание своего крипа (денай), чтобы враг не получил опыт.</li>
-            <li><b>H</b> — удерживать позицию и не бежать за врагом.</li>
+            <li><span class="key">ПКМ</span> - идти в точку или атаковать врага.</li>
+            <li><span class="key">S</span> - остановить героя и отменить удар или скилл.</li>
+            <li><span class="key">A + ЛКМ</span> - атака по земле или добивание своего крипа (денай), чтоб враг не получил опыт.</li>
+            <li><span class="key">H</span> - стоять на месте и не бежать за врагом.</li>
+        </ul>
+    </div>
+
+    <div id="p2" class="text">
+        <h3>Способности и предметы</h3>
+        <ul>
+            <li><span class="key">Q W E R</span> - кнопки способностей героя.</li>
+            <li><span class="key">Z X C V B N</span> - кнопки предметов в инвентаре.</li>
+            <li><span class="key">Ctrl + кнопка</span> - прокачать скилл при получении уровня.</li>
+            <li><span class="key">Alt + кнопка</span> - написать в чат союзникам про откат скилла или ману.</li>
+        </ul>
+    </div>
+
+    <div id="p3" class="text">
+        <h3>Лавка и курьер</h3>
+        <ul>
+            <li><span class="key">F4</span> - открыть магазин.</li>
+            <li><span class="key">F2</span> - выбрать курьера.</li>
+            <li><span class="key">F3</span> - отправить курьера с вещами к герою.</li>
+            <li><span class="key">Shift + ПКМ</span> - поставить действия в очередь.</li>
+        </ul>
+    </div>
+
+    <div id="p4" class="text">
+        <h3>Карта и телепорт</h3>
+        <ul>
+            <li><span class="key">T</span> - телепорт к союзной башне или на базу (нужен свиток).</li>
+            <li><span class="key">F1</span> - вернуть камеру на своего героя.</li>
+            <li><span class="key">Alt</span> - показать радиус атаки башен и границы спавна в лесу.</li>
+            <li><span class="key">G</span> - голосовой чат.</li>
         </ul>
     </div>
 </div>
-
-<script>
-    var str1 = '<h2>Передвижение и атака</h2>' +
-        '<ul>' +
-        '<li><b>ПКМ</b> — идти в точку или атаковать врага.</li>' +
-        '<li><b>S</b> — остановить героя и отменить удар или заклинание.</li>' +
-        '<li><b>A + ЛКМ</b> — атака по области или добивание своего крипа (денай), чтобы враг не получил опыт.</li>' +
-        '<li><b>H</b> — удерживать позицию и не бежать за врагом.</li>' +
-        '</ul>';
-
-    var str2 = '<h2>Способности и предметы</h2>' +
-        '<ul>' +
-        '<li><b>Q W E R</b> — применение способностей героя.</li>' +
-        '<li><b>Z X C V B N</b> — использование предметов из инвентаря.</li>' +
-        '<li><b>Ctrl + кнопка</b> — прокачать выбранную способность при получении уровня.</li>' +
-        '<li><b>Alt + кнопка</b> — написать в чат союзникам о готовности умения.</li>' +
-        '</ul>';
-
-    var str3 = '<h2>Лавка и курьер</h2>' +
-        '<ul>' +
-        '<li><b>F4</b> — открыть магазин предметов.</li>' +
-        '<li><b>F2</b> — выбрать курьера.</li>' +
-        '<li><b>F3</b> — отправить курьера с вещами к герою.</li>' +
-        '<li><b>Shift + ПКМ</b> — задать очередь действий для героя или курьера.</li>' +
-        '</ul>';
-
-    var str4 = '<h2>Карта и перемещение</h2>' +
-        '<ul>' +
-        '<li><b>T</b> — телепортация к союзной башне или базе (нужен свиток телепорта).</li>' +
-        '<li><b>F1</b> — навести камеру на своего героя.</li>' +
-        '<li><b>Alt</b> — показать радиус атаки башен и границы спавна лесных крипов.</li>' +
-        '<li><b>G</b> — голосовой чат для команды.</li>' +
-        '</ul>';
-
-    function openPage(num, btn) {
-        var knopki = document.getElementsByTagName("button");
-        for (var i = 0; i < knopki.length; i++) {
-            knopki[i].className = "";
-        }
-        btn.className = "active";
-
-        var blok = document.getElementById("content");
-
-        if (num == 1) {
-            blok.innerHTML = str1;
-        }
-        if (num == 2) {
-            blok.innerHTML = str2;
-        }
-        if (num == 3) {
-            blok.innerHTML = str3;
-        }
-        if (num == 4) {
-            blok.innerHTML = str4;
-        }
-    }
-</script>
 
 </body>
 </html>
