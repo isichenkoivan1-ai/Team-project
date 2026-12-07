@@ -16,6 +16,11 @@ header{
     padding: 10px;
     background-color: #fa7000;
 }
-div{
+div[section="welcome"]{
     font-size: 20px;
+    padding: 20px;
+}
+#logo{
+    font-size: 30px;
+    font-weight: bold;
 }

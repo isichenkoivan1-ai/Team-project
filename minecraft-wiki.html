@@ -1,0 +1,470 @@
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft Wiki — Практична робота</title>
+  <style>
+    /* Скидання стандартних відступів */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #00abfa;
+      color: #0f293a;
+      line-height: 1.6;
+    }
+
+    /* Темна тема (перемикається через JS) */
+    body.dark-mode {
+      background-color: #0a1929;
+      color: #e2f1ff;
+    }
+
+    body.dark-mode .sidebar,
+    body.dark-mode .content,
+    body.dark-mode .mode-card,
+    body.dark-mode .infobox {
+      background-color: #132f4c;
+      border-color: #1e4976;
+      color: #e2f1ff;
+    }
+
+    body.dark-mode .toc a {
+      color: #e2f1ff;
+    }
+
+    body.dark-mode .toc a:hover {
+      background-color: #1e4976;
+      color: #38bdf8;
+    }
+
+    body.dark-mode h2 {
+      color: #38bdf8;
+      border-bottom-color: #1e4976;
+    }
+
+    body.dark-mode .infobox th {
+      color: #94a3b8;
+    }
+
+    body.dark-mode .breadcrumbs {
+      color: #94a3b8;
+    }
+
+    /* Шапка сайту */
+    header {
+      background-color: #002b45;
+      color: white;
+      padding: 15px 20px;
+      border-bottom: 4px solid #0077b6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    .logo span {
+      background-color: #0077b6;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-right: 8px;
+      font-size: 14px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    #searchInput {
+      padding: 7px 10px;
+      border-radius: 4px;
+      border: 1px solid #005a8d;
+      background-color: #003b5c;
+      color: white;
+      outline: none;
+    }
+
+    #searchInput::placeholder {
+      color: #a3d5f7;
+    }
+
+    #themeBtn {
+      padding: 7px 12px;
+      background-color: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    #themeBtn:hover {
+      background-color: #005a8d;
+    }
+
+    /* Головний контейнер */
+    .container {
+      max-width: 1150px;
+      margin: 25px auto;
+      padding: 0 15px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    /* Бокове меню (зміст) */
+    .sidebar {
+      width: 250px;
+      background-color: #ffffff;
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 15px;
+      flex-shrink: 0;
+    }
+
+    .sidebar h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #bae6fd;
+      color: #005a8d;
+    }
+
+    .toc {
+      list-style: none;
+    }
+
+    .toc li {
+      margin-bottom: 6px;
+    }
+
+    .toc a {
+      text-decoration: none;
+      color: #0f293a;
+      font-size: 14px;
+      display: block;
+      padding: 5px 8px;
+      border-radius: 4px;
+    }
+
+    .toc a:hover {
+      background-color: #e0f2fe;
+      color: #0077b6;
+    }
+
+    /* Основний блок статті */
+    .content {
+      flex: 1;
+      background-color: #ffffff;
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 25px;
+    }
+
+    .breadcrumbs {
+      font-size: 13px;
+      color: #5c7a8f;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #bae6fd;
+    }
+
+    h2 {
+      font-size: 20px;
+      color: #0077b6;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #bae6fd;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    ul, ol {
+      margin-left: 22px;
+      margin-bottom: 15px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Інфобокс справа */
+    .infobox {
+      float: right;
+      width: 260px;
+      margin: 0 0 15px 20px;
+      background-color: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+
+    .infobox-title {
+      background-color: #0077b6;
+      color: white;
+      text-align: center;
+      font-weight: bold;
+      padding: 8px;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .infobox th, .infobox td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #bae6fd;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .infobox th {
+      width: 40%;
+      color: #005a8d;
+    }
+
+    /* Картки режимів гри */
+    .modes-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 15px 0;
+    }
+
+    .mode-card {
+      flex: 1 1 220px;
+      background-color: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0077b6;
+      border-radius: 5px;
+      padding: 12px;
+    }
+
+    .mode-card h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: #005a8d;
+    }
+
+    body.dark-mode .mode-card h3 {
+      color: #38bdf8;
+    }
+
+    /* Підвал */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #ffffff;
+      background-color: #002b45;
+      margin-top: 30px;
+    }
+
+    /* Адаптивність для телефонів */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+      }
+      .infobox {
+        float: none;
+        width: 100%;
+        margin: 0 0 15px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header>
+    <a href="#" class="logo"><span>MC-WIKI</span>Minecraft Inside Style</a>
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Пошук по статті...">
+      <button id="themeBtn">Темна тема</button>
+    </div>
+  </header>
+
+  <!-- Основна частина -->
+  <div class="container">
+    <!-- Бокова панель -->
+    <aside class="sidebar">
+      <h3>Зміст</h3>
+      <ul class="toc">
+        <li><a href="#intro">Загальний огляд</a></li>
+        <li><a href="#modes">Основні режими гри</a></li>
+        <li><a href="#mechanics">Будівництво та редстоун</a></li>
+        <li><a href="#longevity">Чому гра тримається роками</a></li>
+        <li><a href="#lore">Лор Minecraft</a></li>
+        <li><a href="#lore-sources">Що формує лор</a></li>
+        <li><a href="#lore-theories">Головні лінії лору</a></li>
+      </ul>
+    </aside>
+
+    <!-- Контент статті -->
+    <main class="content">
+      <div class="breadcrumbs">Головна / Вікі / Minecraft</div>
+      <h1>Minecraft</h1>
+
+      <!-- Таблиця з інформацією -->
+      <div class="infobox">
+        <div class="infobox-title">Minecraft</div>
+        <table>
+          <tr>
+            <th>Розробник</th>
+            <td>Mojang Studios (Notch)</td>
+          </tr>
+          <tr>
+            <th>Жанр</th>
+            <td>Пісочниця, виживання</td>
+          </tr>
+          <tr>
+            <th>Виміри</th>
+            <td>Звичайний світ, Незер, Енд</td>
+          </tr>
+          <tr>
+            <th>Режими</th>
+            <td>Виживання, Творчий, Хардкор, Пригоди, Спостерігач</td>
+          </tr>
+          <tr>
+            <th>Кастомізація</th>
+            <td>Моди, датапаки, ресурспаки</td>
+          </tr>
+        </table>
+      </div>
+
+      <section id="intro">
+        <p>
+          <strong>Minecraft</strong> — це культова пісочниця у блоковому 3D-світі, створена Маркусом Перссоном (Notch) і розвинена студією Mojang Studios. Її головна сила у повній свободі: світ збирається з кубічних блоків, а гравець сам обирає, чи будувати масштабну архітектуру, чи виживати проти нічних монстрів, чи проєктувати складні автоматичні механізми.
+        </p>
+      </section>
+
+      <section id="modes">
+        <h2>Основні режими гри</h2>
+        <p>Гра підтримує різні стилі проходження — від спокійної творчості до напруженого виживання:</p>
+        
+        <div class="modes-list">
+          <div class="mode-card">
+            <h3>Виживання (Survival)</h3>
+            <p>Починаєш з порожніми руками, добуваєш ресурси, крафтиш інструменти та броню, керуєш голодом і здоров'ям, досліджуєш печери й виміри та перемагаєш босів (Дракона Енду та Візера).</p>
+          </div>
+          <div class="mode-card">
+            <h3>Творчий (Creative)</h3>
+            <p>Необмежені ресурси, політ, невразливість і миттєве руйнування блоків — ідеально для будівництва, тестування механік і прототипів.</p>
+          </div>
+          <div class="mode-card">
+            <h3>Хардкор (Hardcore)</h3>
+            <p>Високий рівень складності та лише одне життя — після смерті світ видаляється або переходить у режим спостерігача.</p>
+          </div>
+          <div class="mode-card">
+            <h3>Пригоди і Спостерігач</h3>
+            <p><strong>Пригоди (Adventure)</strong> обмежує руйнування та встановлення блоків (зручно для кастомних карт і мініігор), <strong>Спостерігач (Spectator)</strong> дозволяє вільно літати крізь стіни та спостерігати за світом.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="mechanics">
+        <h2>Будівництво, редстоун і кастомізація</h2>
+        <p>Пісочниця поєднує візуальну простоту блоків із доволі глибокими інженерними й технічними можливостями:</p>
+        <ul>
+          <li><strong>Біоми та три виміри:</strong> Звичайний світ з лісами, горами, океанами та глибокими печерами доповнюють небезпечний Незер і пустельний Енд.</li>
+          <li><strong>Редстоун (Redstone):</strong> Внутрішньоігрова «електрика» та логіка: поршні, компаратори, повторювачі й спостерігачі дозволяють збирати двері, сортувальники, ферми та навіть обчислювальні схеми.</li>
+          <li><strong>Моди, датапаки й ресурспаки:</strong> Спільнота створює власні текстури, моделі, звуки, датапаки та модифікації, які радикально змінюють прогресію, бойову систему, магію або техніку.</li>
+        </ul>
+      </section>
+
+      <section id="longevity">
+        <h2>Чому гра тримається роками</h2>
+        <p>
+          Minecraft поєднує низький поріг входу з майже безмежною глибиною. Коротку сесію можна провести за збором ресурсів або облаштуванням бази, а на довгій дистанції гра легко перетворюється на інженерний проєкт, кооперативне виживання з друзями або полігон для власних модів і карт.
+        </p>
+      </section>
+
+      <section id="lore">
+        <h2>Лор Minecraft</h2>
+        <p>
+          У контексті Minecraft лор — це не написана сценаріями історія, а сукупність підказок у світі гри, які пояснюють минуле блокового всесвіту та його мешканців. Оскільки розробники не дають готових відповідей, лор складається з офіційних деталей і фанатських теорій.
+        </p>
+      </section>
+
+      <section id="lore-sources">
+        <h2>Що формує лор Minecraft</h2>
+        <ul>
+          <li><strong>Структури та руїни:</strong> Залишки давніх споруд — від фортець Енду й Древніх міст до пустельних храмів, бастіонів піґлінів і підводних руїн — показують, що колись у світі жили різні культури та інженери.</li>
+          <li><strong>Артефакти й підказки:</strong> Картини, книги, описи досягнень, глиняні черепки й сама Енд-поема після перемоги над Драконом Енду містять натяки на минулі події, магію та природу світу.</li>
+          <li><strong>Стан вимірів:</strong> Звичайний світ виглядає живим і різноманітним, Незер — випаленим і ворожим місцем, а Енд — розколотим порожнім простором з островами та древніми кораблями.</li>
+        </ul>
+      </section>
+
+      <section id="lore-theories">
+        <h2>Головні лінії лору та теорій</h2>
+        <ol>
+          <li><strong>Давні будівельники та Енд:</strong> Популярна теорія стверджує, що колись існували цивілізації будівельників, які звели портали в Енд і згодом змінилися або перетворилися на Ендерменів.</li>
+          <li><strong>Глибока темрява та скалк:</strong> Древні міста серед скалк-блоків і Вартового часто пов'язують із небезпечними експериментами або поширенням паразитичної біомаси й звукової енергії.</li>
+          <li><strong>Незер, піґліни та Візер:</strong> Створення Візера та вплив Незеру нерідко розглядають як причину руйнувань і перетворень істот у минулому.</li>
+          <li><strong>Міфи й ігрові умовності:</strong> Деякі речі (наприклад, респавн Дракона кристалами) — це насамперед ігрові механіки, а персонажі на кшталт Хіробріна — фанатські легенди, а не канон.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <!-- Підвал -->
+  <footer>
+    Minecraft Wiki &copy; 2026 | Зроблено для практичного завдання
+  </footer>
+
+  <!-- Скрипт для теми і пошуку -->
+  <script>
+    // Перемикач темної теми
+    var themeBtn = document.getElementById("themeBtn");
+    themeBtn.onclick = function() {
+      document.body.classList.toggle("dark-mode");
+      if (document.body.classList.contains("dark-mode")) {
+        themeBtn.textContent = "Світла тема";
+      } else {
+        themeBtn.textContent = "Темна тема";
+      }
+    };
+
+    // Пошук по секціях
+    var searchInput = document.getElementById("searchInput");
+    var sections = document.querySelectorAll("main section");
+
+    searchInput.oninput = function() {
+      var text = searchInput.value.toLowerCase();
+      for (var i = 0; i < sections.length; i++) {
+        var content = sections[i].textContent.toLowerCase();
+        if (content.includes(text)) {
+          sections[i].style.display = "block";
+        } else {
+          sections[i].style.display = "none";
+        }
+      }
+    };
+  </script>
+</body>
+</html>
