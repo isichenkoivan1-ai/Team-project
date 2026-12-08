@@ -39,3 +39,32 @@ footer{
     padding: 10px;
     color: white;
 }
+div[section="content"]{
+    text-align: center;
+    a{
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 30px;
+    }
+    li{
+        margin: 20px 0;
+    }
+}
+#minecraft{
+    background-color: #917D4B;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+#terraria{
+    background-color: #557D73;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+#dota2{
+    background-color: #73704D;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+}
